@@ -1,3 +1,7 @@
+[![Mesa de ayuda · Alta · En curso](portada.svg)](https://caillou77.github.io/CAILLOU77/tickets.html)
+
+[![Pruebas](https://github.com/CAILLOU77/mesa-de-ayuda/actions/workflows/pruebas.yml/badge.svg)](https://github.com/CAILLOU77/mesa-de-ayuda/actions/workflows/pruebas.yml) · [Portafolio](https://caillou77.github.io/CAILLOU77/tickets.html) · [English](https://caillou77.github.io/CAILLOU77/en.html)
+
 # Mesa de ayuda
 
 [**Abrir panel de demostración ↗**](https://caillou77.github.io/CAILLOU77/tickets.html) · [Volver al portafolio](https://caillou77.github.io/CAILLOU77/)
@@ -92,3 +96,8 @@ python -m web.pruebas
 El registro actual vive en `tickets` y cada cambio genera una fila en `eventos`. Así se puede filtrar la cola sin reconstruir cada historial. Los eventos se ordenan por identificador incluso cuando dos cambios ocurren en el mismo segundo.
 
 El archivo `soporte.sqlite3` se guarda en el directorio de ejecución. Los horarios se muestran en UTC. Es una demostración local de un solo usuario, sin autenticación ni cifrado de datos. Usa datos ficticios.
+
+
+## English overview
+
+Filter by Alta and En curso and export the CSV. Check that only tickets 4 and 10 remain. Reset the form to see all 12 again.
