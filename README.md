@@ -1,22 +1,40 @@
 # Mesa de ayuda
 
-**Python · SQLite · Pruebas con unittest**
+**Python · SQLite · Excel · JavaScript · Playwright**
 
-Aplicación de terminal para registrar solicitudes de soporte y consultar qué ocurrió con cada una. Funciona de forma local, sin instalar paquetes ni configurar un servidor.
+Registra solicitudes desde la terminal, genera un reporte para Excel y explora la cola de soporte en un panel que funciona sin conexión.
 
-```text
-#1 | alta | resuelto | No se exporta el reporte
-```
-
-[Implementación](tickets.py) · [11 pruebas automatizadas](test_tickets.py) · [Portafolio](https://github.com/CAILLOU77)
+[Gestión de tickets](tickets.py) · [Exportación](reportes.py) · [Panel](panel.html) · [Pruebas web](web/pruebas.py) · [Ejecuciones en GitHub](https://github.com/CAILLOU77/mesa-de-ayuda/actions)
 
 ## Probar en macOS o Linux
 
-Con Git y Python 3.10 o superior, desde una carpeta nueva:
+Con Git y Python 3.10 o superior:
 
 ```sh
 git clone https://github.com/CAILLOU77/mesa-de-ayuda.git
 cd mesa-de-ayuda
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-reportes.txt
+python reportes.py demo
+```
+
+Abre **demo/index.html** con tu navegador y **demo/tickets.xlsx** con Excel. En macOS puedes ejecutar `open demo/index.html`. Los 12 tickets de la demostración son ficticios y se crean en memoria.
+
+| Prioridad | Abierto | En curso | Resuelto | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Alta | 1 | 2 | 1 | 4 |
+| Media | 2 | 0 | 2 | 4 |
+| Baja | 1 | 1 | 2 | 4 |
+| **Total** | **4** | **3** | **5** | **12** |
+
+En el panel, elige prioridad **Alta** y estado **En curso**. Deben quedar dos tickets. Limpia los filtros y busca `conexion` sin acento para localizar «Impresora sin conexión». El resumen de Excel conserva el corte completo mientras filtras el panel.
+
+## Usar la terminal
+
+La gestión de tickets solo necesita la biblioteca estándar de Python.
+
+```sh
 python3 -m unittest -v
 python3 tickets.py crear "No se exporta el reporte" --prioridad alta
 python3 tickets.py listar --estado abierto
@@ -26,6 +44,21 @@ python3 tickets.py historial 1
 ```
 
 La primera solicitud de una base nueva recibe el número 1. Si ya creaste otras, usa el número que devuelve `crear`. Para abrir otra base, coloca `--db demo.sqlite3` antes del comando en cada llamada.
+
+Para exportar tu base en modo de solo lectura, usa `python reportes.py corte-01 --db soporte.sqlite3`. Elige una carpeta nueva para cada corte. Ambos archivos contienen los asuntos de los tickets. Mantén los reportes de uso personal fuera del repositorio.
+
+## Verificar el proyecto
+
+```sh
+python -m unittest -v
+python -m pip install -r web/requirements.txt
+python -m playwright install chromium
+python -m web.pruebas
+```
+
+- [11 pruebas de tickets](test_tickets.py) cubren transiciones, historial, persistencia y prioridades.
+- [5 pruebas de reportes](test_reportes.py) comparan datos, revisan la lectura sin cambios y comprueban que los asuntos se exporten como texto.
+- [5 pruebas de navegador](web/pruebas.py) cubren la carga, los filtros, los acentos, el reinicio y el ancho de pantalla de 360 píxeles.
 
 ## Qué comprobar
 
