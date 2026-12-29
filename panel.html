@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mesa de ayuda · Tickets</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#152e46;font:16px/1.5 system-ui}
+main{max-width:990px;margin:auto;padding:4vw 18px}header{background:#122c45;color:white;padding:26px;border-radius:18px}
+h1{font-size:clamp(26px,4vw,40px);margin:4px 0 16px}small{color:#94e3d1;letter-spacing:2px;font-weight:700}
+#resumen{display:flex;gap:12px;flex-wrap:wrap}#barra{height:12px;border-radius:8px;overflow:hidden;display:flex;margin:18px 0;background:#365069}
+#barra i{display:block}#resumen b{font-size:22px}#resumen span:before{content:"";display:inline-block;background:var(--color);width:10px;height:10px;border-radius:50%;margin-right:7px}
+form{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0;align-items:end}
+label{flex:1;min-width:150px;font-size:14px;font-weight:600}
+input,select,button{background:white;color:inherit;border:1px solid #c6d2df;padding:10px;border-radius:9px;font:16px system-ui;width:100%;height:46px;margin-top:4px}
+button{background:#10685f;color:white;cursor:pointer;width:auto;padding:0 18px}
+table{width:100%;border-collapse:collapse;background:white}td,th{text-align:left;padding:13px;border-bottom:1px solid #dce4ed;overflow-wrap:anywhere}
+th{background:#e3ebf3;font-size:14px}td:first-child{color:#536a7c}td:last-child{font-weight:600}
+@media(max-width:600px){main{padding:12px}header{padding:18px}td,th{padding:8px 4px;font-size:13px}td:nth-child(2){width:38%}button{width:100%}}
+</style>
+<main>
+<header><small>SOPORTE / OPERACIONES</small><h1>Mesa de ayuda</h1>
+<div id="barra" aria-hidden="true"></div><div id="resumen"></div></header>
+<form id="filtros">
+<label>Buscar asunto<input id="buscar" type="search" placeholder="Ej. conexión"></label>
+<label>Prioridad<select id="prioridad"><option value="">Todas</option><option>Alta</option><option>Media</option><option>Baja</option></select></label>
+<label>Estado<select id="estado"><option value="">Todos</option><option value="abierto">Abierto</option><option value="en_curso">En curso</option><option value="resuelto">Resuelto</option></select></label>
+<button type="reset">Limpiar filtros</button></form>
+<p role="status" id="total"></p>
+<table aria-label="Tickets"><thead><tr><th>ID</th><th>Asunto</th><th>Prioridad</th><th>Estado</th></tr></thead><tbody></tbody></table>
+</main>
+<script>
+const datos = __DATOS__;
+const estados = {abierto:"Abierto", en_curso:"En curso", resuelto:"Resuelto"};
+const colores = ["#ffb774","#9ebfff","#69e1bd"];
+const el = selector => document.querySelector(selector);
+const normalizar = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+function dibujar(){
+  const p = el("#prioridad").value.toLowerCase(), e = el("#estado").value;
+  const busqueda = normalizar(el("#buscar").value);
+  const filas = datos.filter(t => (!p || t.prioridad===p) && (!e || t.estado===e)
+    && normalizar(t.asunto).includes(busqueda));
+  el("#total").textContent = filas.length ? filas.length+" de "+datos.length+" tickets" : "Sin resultados";
+  for(const zona of ["#resumen","#barra","tbody"]) el(zona).replaceChildren();
+  Object.entries(estados).forEach(([clave,nombre],i)=>{
+    const n = filas.filter(t=>t.estado===clave).length;
+    const leyenda = document.createElement("span"), cifra = document.createElement("b");
+    cifra.textContent = n;
+    leyenda.style.setProperty("--color",colores[i]);
+    leyenda.append(cifra," "+nombre);
+    el("#resumen").append(leyenda);
+    const parte = document.createElement("i");
+    parte.style.background = colores[i];
+    parte.style.width = (100*n/(filas.length||1))+"%";
+    el("#barra").append(parte);
+  });
+  for(const t of filas){
+    const fila = el("tbody").insertRow();
+    for(const valor of ["#"+t.id,t.asunto,t.prioridad,estados[t.estado]]) fila.insertCell().textContent=valor;
+  }
+}
+el("form").oninput=dibujar;
+el("form").onsubmit=event=>event.preventDefault();
+el("form").onreset=()=>queueMicrotask(dibujar);
+dibujar();
+</script>
+</html>
