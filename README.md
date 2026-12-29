@@ -30,6 +30,18 @@ Abre **demo/index.html** con tu navegador y **demo/tickets.xlsx** con Excel. En 
 
 En el panel, elige prioridad **Alta** y estado **En curso**. Deben quedar dos tickets. Limpia los filtros y busca `conexion` sin acento para localizar «Impresora sin conexión». El resumen de Excel conserva el corte completo mientras filtras el panel.
 
+## Exportar los casos que necesitan seguimiento
+
+Una persona del turno siguiente necesita los pendientes de mayor prioridad. Para entregar solo los que ya están en atención, selecciona **Alta** y **En curso**, y pulsa **Descargar selección CSV**. El archivo se genera en tu dispositivo.
+
+| Escenario de la demo | Resultado esperado |
+| --- | --- |
+| Alta y en curso | Dos filas de datos, identificadores 4 y 10 |
+| Búsqueda sin coincidencias | Descarga desactivada |
+| Limpiar filtros y descargar | Doce filas de datos |
+
+El archivo contiene ID, asunto, prioridad y estado. Los asuntos con comas y comillas se conservan. Los que empiezan con signos de fórmula reciben un apóstrofo inicial. El reporte de Excel conserva el conjunto completo y se genera por separado.
+
 ## Usar la terminal
 
 La gestión de tickets solo necesita la biblioteca estándar de Python.
@@ -64,7 +76,7 @@ python -m web.pruebas
 
 - [11 pruebas de tickets](test_tickets.py) cubren transiciones, historial, persistencia y prioridades.
 - [5 pruebas de reportes](test_reportes.py) comparan datos, revisan la lectura sin cambios y comprueban que los asuntos se exporten como texto.
-- [5 pruebas de navegador](web/pruebas.py) cubren la carga, los filtros, los acentos, el reinicio y el ancho de pantalla de 360 píxeles.
+- [8 pruebas de navegador](web/pruebas.py) cubren la carga, los filtros, los acentos, el reinicio, el ancho de 360 píxeles y el contenido de los CSV descargados.
 
 ## Qué comprobar
 
