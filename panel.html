@@ -10,7 +10,7 @@ h1{font-size:clamp(26px,4vw,40px);margin:4px 0 16px}small{color:#94e3d1;letter-s
 #resumen{display:flex;gap:12px;flex-wrap:wrap}#barra{height:12px;border-radius:8px;overflow:hidden;display:flex;margin:18px 0;background:#365069}
 #barra i{display:block}#resumen b{font-size:22px}#resumen span:before{content:"";display:inline-block;background:var(--color);width:10px;height:10px;border-radius:50%;margin-right:7px}
 form{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0;align-items:end}
-label{flex:1;min-width:150px;font-size:14px;font-weight:600}
+label,.campo{flex:1;min-width:150px;font-size:14px;font-weight:600}
 input,select,button{background:white;color:inherit;border:1px solid #c6d2df;padding:10px;border-radius:9px;font:16px system-ui;width:100%;height:46px;margin-top:4px}
 button{background:#10685f;color:white;cursor:pointer;width:auto;padding:0 18px}
 table{width:100%;border-collapse:collapse;background:white}td,th{text-align:left;padding:13px;border-bottom:1px solid #dce4ed;overflow-wrap:anywhere}
@@ -23,7 +23,7 @@ th{background:#e3ebf3;font-size:14px}td:first-child{color:#536a7c}td:last-child{
 <form id="filtros">
 <label>Buscar asunto<input id="buscar" type="search" placeholder="Ej. conexión"></label>
 <label>Prioridad<select id="prioridad"><option value="">Todas</option><option>Alta</option><option>Media</option><option>Baja</option></select></label>
-<label>Estado<select id="estado"><option value="">Todos</option><option value="abierto">Abierto</option><option value="en_curso">En curso</option><option value="resuelto">Resuelto</option></select></label>
+<div class="campo"><label for="estado">Estado</label><select id="estado"><option value="">Todos</option><option value="abierto">Abierto</option><option value="en_curso">En curso</option><option value="resuelto">Resuelto</option></select></div>
 <button type="reset">Limpiar filtros</button></form>
 <p role="status" id="total"></p>
 <table aria-label="Tickets"><thead><tr><th>ID</th><th>Asunto</th><th>Prioridad</th><th>Estado</th></tr></thead><tbody></tbody></table>
@@ -60,7 +60,11 @@ function dibujar(){
 }
 el("form").oninput=dibujar;
 el("form").onsubmit=event=>event.preventDefault();
-el("form").onreset=()=>queueMicrotask(dibujar);
+el("form").onreset=event=>{
+  event.preventDefault();
+  for(const campo of document.querySelectorAll("input,select")) campo.value="";
+  dibujar();
+};
 dibujar();
 </script>
 </html>
