@@ -1,6 +1,6 @@
 # Mesa de ayuda
 
-**Python · SQLite · Excel · JavaScript · Playwright**
+[**Abrir panel de demostración ↗**](https://caillou77.github.io/CAILLOU77/tickets.html) · [Volver al portafolio](https://caillou77.github.io/CAILLOU77/)
 
 Registra solicitudes desde la terminal, genera un reporte para Excel y explora la cola de soporte en un panel que funciona sin conexión.
 
@@ -35,7 +35,7 @@ En el panel, elige prioridad **Alta** y estado **En curso**. Deben quedar dos ti
 La gestión de tickets solo necesita la biblioteca estándar de Python.
 
 ```sh
-python3 -m unittest -v
+python3 -m unittest -v test_tickets
 python3 tickets.py crear "No se exporta el reporte" --prioridad alta
 python3 tickets.py listar --estado abierto
 python3 tickets.py cambiar 1 en_curso "Reproduje el fallo con un archivo vacío"
@@ -46,6 +46,12 @@ python3 tickets.py historial 1
 La primera solicitud de una base nueva recibe el número 1. Si ya creaste otras, usa el número que devuelve `crear`. Para abrir otra base, coloca `--db demo.sqlite3` antes del comando en cada llamada.
 
 Para exportar tu base en modo de solo lectura, usa `python reportes.py corte-01 --db soporte.sqlite3`. Elige una carpeta nueva para cada corte. Ambos archivos contienen los asuntos de los tickets. Mantén los reportes de uso personal fuera del repositorio.
+
+## Caso de regresión · Limpiar filtros
+
+En la [primera ejecución en Chromium](https://github.com/CAILLOU77/mesa-de-ayuda/actions/runs/52451622393), la tabla se quedaba vacía después de borrar una búsqueda sin resultados. El panel volvía a calcular las filas antes de que el formulario recuperara sus valores iniciales.
+
+La [corrección](https://github.com/CAILLOU77/mesa-de-ayuda/commit/2e469862b78f2f5ce0cf0a3acd1f46d20cf66847) vacía los campos antes de dibujar la tabla y vincula explícitamente la etiqueta de estado con su selector. La [siguiente ejecución](https://github.com/CAILLOU77/mesa-de-ayuda/actions/runs/52451867390) pasó las cinco pruebas de navegador.
 
 ## Verificar el proyecto
 
