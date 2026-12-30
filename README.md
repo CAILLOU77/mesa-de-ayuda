@@ -69,6 +69,10 @@ En la [primera ejecución en Chromium](https://github.com/CAILLOU77/mesa-de-ayud
 
 La [corrección](https://github.com/CAILLOU77/mesa-de-ayuda/commit/2e469862b78f2f5ce0cf0a3acd1f46d20cf66847) vacía los campos antes de dibujar la tabla y vincula explícitamente la etiqueta de estado con su selector. La [siguiente ejecución](https://github.com/CAILLOU77/mesa-de-ayuda/actions/runs/52451867390) pasó las cinco pruebas de navegador.
 
+## Cómo revisar el historial de un ticket
+
+Prueba el caso de entrada que evita ruido en la bitácora: `python -m unittest -v test_tickets.MesaTest.test_nota_se_normaliza_en_historial`. El cambio está en [test_tickets.py](test_tickets.py); comprueba que una nota con espacios repetidos se guarda normalizada, sin tocar la transición de estado.
+
 ## Verificar el proyecto
 
 ```sh
@@ -78,7 +82,7 @@ python -m playwright install chromium
 python -m web.pruebas
 ```
 
-- [11 pruebas de tickets](test_tickets.py) cubren transiciones, historial, persistencia y prioridades.
+- [12 pruebas de tickets](test_tickets.py) cubren transiciones, historial, persistencia y prioridades.
 - [5 pruebas de reportes](test_reportes.py) comparan datos, revisan la lectura sin cambios y comprueban que los asuntos se exporten como texto.
 - [8 pruebas de navegador](web/pruebas.py) cubren la carga, los filtros, los acentos, el reinicio, el ancho de 360 píxeles y el contenido de los CSV descargados.
 
