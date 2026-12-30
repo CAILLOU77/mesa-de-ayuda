@@ -55,6 +55,10 @@ class MesaTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             cambiar(self.db, self.n, "en_curso", "  ")
 
+    def test_nota_se_normaliza_en_historial(self):
+        cambiar(self.db, self.n, "en_curso", "  Revisé   el archivo  ")
+        self.assertEqual(historial(self.db, self.n)[-1]["nota"], "Revisé el archivo")
+
     def test_inexistente(self):
         with self.assertRaises(ValueError):
             historial(self.db, 99)
