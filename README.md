@@ -67,7 +67,7 @@ Para exportar tu base en modo de solo lectura, usa `python reportes.py corte-01 
 
 En la [primera ejecución en Chromium](https://github.com/CAILLOU77/mesa-de-ayuda/actions/runs/52451622393), la tabla se quedaba vacía después de borrar una búsqueda sin resultados. El panel volvía a calcular las filas antes de que el formulario recuperara sus valores iniciales.
 
-La [corrección](https://github.com/CAILLOU77/mesa-de-ayuda/commit/2e469862b78f2f5ce0cf0a3acd1f46d20cf66847) vacía los campos antes de dibujar la tabla y vincula explícitamente la etiqueta de estado con su selector. La [siguiente ejecución](https://github.com/CAILLOU77/mesa-de-ayuda/actions/runs/52451867390) pasó las cinco pruebas de navegador.
+La [corrección](https://github.com/CAILLOU77/mesa-de-ayuda/commit/2e469862b78f2f5ce0cf0a3acd1f46d20cf66847) vacía los campos antes de dibujar la tabla y vincula explícitamente la etiqueta de estado con su selector. La [siguiente ejecución](https://github.com/CAILLOU77/mesa-de-ayuda/actions/runs/52451867390) pasó las cinco pruebas de navegador que existían en esa revisión. La [serie actual](web/pruebas.py) incluye ocho.
 
 ## Cómo revisar el historial de un ticket
 
@@ -104,4 +104,15 @@ El archivo `soporte.sqlite3` se guarda en el directorio de ejecución. Los horar
 
 ## English overview
 
-Filter by Alta and En curso and export the CSV. Check that only tickets 4 and 10 remain. Reset the form to see all 12 again.
+This local help desk uses Python and SQLite to keep a ticket and its history in sync. A failed history entry rolls back the status change. The offline panel filters a snapshot and exports the selected rows to CSV. The Excel workbook keeps the full snapshot.
+
+[Open the demo](https://caillou77.github.io/CAILLOU77/tickets.html). Select **Alta** and **En curso**, then export the CSV. Check for IDs **4 and 10**. An empty search result disables the download. Click **Limpiar filtros** to restore all 12 tickets.
+
+To run the checks from the repository root with an active Python environment, install the report and browser dependencies first.
+
+```sh
+python -m pip install -r requirements-reportes.txt -r web/requirements.txt
+python -m playwright install chromium
+python -m unittest -v
+python -m web.pruebas
+```
